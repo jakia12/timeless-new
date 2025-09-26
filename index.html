@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>$TIMELESS</title>
+  <link rel="shortcut icon" href="./images/logo.jpeg" type="image/x-icon" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+  <style>
+    /* Custom CSS for futuristic look and animations */
+    :root {
+      --neon-yellow: #ffd700;
+      /* Gold/Bright Yellow */
+      --dark-bg: #000000;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      color: white;
+      min-height: 100vh;
+
+      /* NEW BACKGROUND STYLES */
+      background-color: var(--dark-bg);
+      /* Fallback color */
+      background-image: url("https://img.freepik.com/premium-vector/yellow-grunge-texture-background-abstract-yellow-brush-stroke-texture-black-background_1378-2904.jpg?semt=ais_hybrid&w=740&q=80");
+      background-size: cover;
+      /* Ensures the image covers the entire viewport */
+      background-attachment: fixed;
+      /* Keeps the background image fixed during scrolling */
+      background-position: center center;
+    }
+
+    /* Neon glow effect for buttons/highlights */
+    .neon-glow {
+      box-shadow: 0 0 5px var(--neon-yellow), 0 0 10px var(--neon-yellow),
+        0 0 15px rgba(255, 215, 0, 0.5);
+      transition: all 0.3s ease-in-out;
+    }
+
+    .neon-glow:hover {
+      box-shadow: 0 0 10px var(--neon-yellow), 0 0 20px var(--neon-yellow),
+        0 0 30px rgba(255, 215, 0, 0.7);
+      transform: translateY(-2px);
+    }
+
+    /* Header animation */
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-in-down {
+      animation: fadeInDown 0.8s ease-out forwards;
+    }
+
+    /* Logo Pulse animation */
+    @keyframes pulseGlow {
+      0% {
+        box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.5);
+      }
+
+      70% {
+        box-shadow: 0 0 0 15px rgba(255, 215, 0, 0);
+      }
+
+      100% {
+        box-shadow: 0 0 0 0 rgba(255, 215, 0, 0);
+      }
+    }
+
+    .logo-pulse {
+      animation: pulseGlow 2s infinite cubic-bezier(0.66, 0.01, 0.23, 0.99);
+    }
+
+    /* Rotation keyframes for the concept image */
+    @keyframes rotate {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Text animation */
+    @keyframes textFadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .animate-text-in {
+      animation: textFadeIn 1.5s ease-out 0.5s forwards;
+      opacity: 0;
+    }
+  </style>
+</head>
+
+<body class="text-white">
+  <!-- JavaScript for clipboard copy functionality -->
+  <script>
+    // The mock CA address requested by the user
+    const CONTRACT_ADDRESS = "0x0ACE816a5336D8Bdf8DEce69cf084A03e36c4444"; // Updated CA from the file
+
+    /**
+     * Copies the contract address to the clipboard.
+     * Displays local feedback to the user.
+     */
+    function copyToClipboard() {
+      try {
+        // Find the CA text box and set the text
+        const caText = document.getElementById("ca-address");
+        const caBox = document.getElementById("ca-box");
+
+        // Copy to clipboard using the reliable textarea method
+        const tempInput = document.createElement("textarea");
+        tempInput.value = CONTRACT_ADDRESS;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+
+        // User feedback
+        caText.textContent = "COPIED!";
+        caBox.classList.add("bg-green-600", "ring-green-600");
+        caBox.classList.remove("bg-gray-900", "ring-yellow-400");
+
+        // Reset after 1 second
+        setTimeout(() => {
+          caText.textContent = `ca: ${CONTRACT_ADDRESS.substring(
+            0,
+            10
+          )}...${CONTRACT_ADDRESS.substring(CONTRACT_ADDRESS.length - 10)}`;
+          caBox.classList.remove("bg-green-600", "ring-green-600");
+          caBox.classList.add("bg-gray-900", "ring-yellow-400");
+        }, 1000);
+      } catch (err) {
+        console.error("Failed to copy to clipboard: ", err);
+        // Use a custom modal or message box instead of alert()
+        const msg = document.createElement("div");
+        msg.innerHTML =
+          '<div class="fixed inset-0 bg-black/70 flex items-center justify-center z-[1000]"><div class="bg-gray-900 p-6 rounded-xl border border-yellow-400 shadow-2xl text-center"><p class="text-white mb-4">Error copying. Please copy manually:</p><code class="block bg-black p-3 rounded text-yellow-400 break-all">' +
+          CONTRACT_ADDRESS +
+          '</code><button onclick="this.parentNode.parentNode.remove()" class="mt-4 bg-yellow-400 text-black px-4 py-2 rounded font-bold">Close</button></div></div>';
+        document.body.appendChild(msg);
+      }
+    }
+  </script>
+
+  <!-- Header (Navigation Bar) -->
+  <header
+    class="sticky top-0 z-50 bg-black/95 backdrop-blur-sm border-b border-yellow-400/20 shadow-lg animate-fade-in-down">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+      <!-- Left Side: Logo, Quick Links, and Social -->
+      <div class="flex items-center space-x-6 lg:space-x-8">
+        <!-- Logo -->
+        <a href="/" class="flex items-center space-x-2">
+          <img src="https://pbs.twimg.com/profile_images/1971517540363825152/BIQP71h__400x400.jpg"
+            alt="TIMELESS Memecoin Logo" class="w-10 h-10 rounded-full logo-pulse p-0.5 border-2 border-yellow-400" />
+          <span class="text-xl font-extrabold text-yellow-400 tracking-wider hidden sm:block">TIMELESS</span>
+        </a>
+
+        <!-- Quick Links & Social -->
+        <nav class="hidden md:flex items-center space-x-6">
+          <a href="#hero" class="text-white hover:text-yellow-400 transition duration-300 font-medium">Home</a>
+          <a href="#about" class="text-white hover:text-yellow-400 transition duration-300 font-medium">About</a>
+          <!-- UPDATED LINK: Tokenomics replaced with Live Chart -->
+          <a href="https://dexscreener.com/bsc/0x48b0a1aeab62fcecb6d3e3ecd3cece69c2dc6fd3"
+            class="text-white hover:text-yellow-400 transition duration-300 font-medium">Live Chart</a>
+
+          <!-- SOCIAL LINKS (X.com and Telegram) -->
+          <div class="flex space-x-4">
+            <!-- X.com Icon -->
+            <a href="https://x.com/Timeless_BNB" target="_blank" aria-label="Follow us on X (Twitter)"
+              class="text-yellow-400 hover:text-white transition duration-300 neon-glow p-1 rounded-full border border-yellow-400">
+              <!-- X SVG Path -->
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M18.901 1.153h3.684l-8.736 10.027L22.38 23H17.8l-6.248-7.796L6.5 23H2.812l8.367-10.03L1.58 1h4.945l5.228 6.942L18.901 1.153z" />
+              </svg>
+            </a>
+            <!-- Telegram Icon -->
+            <a href="https://t.me/TimelessBsc" target="_blank" aria-label="Join our Telegram channel"
+              class="text-yellow-400 hover:text-white transition duration-300 neon-glow p-1 rounded-full border border-yellow-400">
+              <!-- Telegram SVG Path -->
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M16.14 7.64l-11.85 4.54c-1.07.41-1.05 1.14.2 1.55l3.23 1.02 7.74-4.88c.32-.2.6-.09.35.1l-6.4 5.7.02 3.65c.34 0 .49-.16.68-.34l2.09-2.02 4.31 3.1c.78.43 1.4.21 1.59-.76l2.3-10.87c.23-1.02-.34-1.37-1.06-.97z" />
+              </svg>
+            </a>
+          </div>
+
+          <a href="https://pancakeswap.finance/?outputCurrency=0x0ACE816a5336D8Bdf8DEce69cf084A03e36c4444"
+            class="bg-yellow-400 text-black px-4 py-1.5 rounded-full font-bold hover:bg-yellow-300 neon-glow transition duration-300">Buy
+            Now</a>
+        </nav>
+      </div>
+
+      <!-- Right Side: CA Address Box -->
+      <div id="ca-box" onclick="copyToClipboard()"
+        class="cursor-pointer bg-gray-900 border border-yellow-400 text-yellow-400 px-3 py-2 rounded-xl text-xs sm:text-sm font-mono transition duration-300 hover:bg-yellow-400 hover:text-black hover:border-black neon-glow ring-2 ring-yellow-400">
+        <span id="ca-address">ca: 0x0ACE816a5336D8Bdf8DEce69cf084A03e36c4444</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="hero"
+      class="relative overflow-hidden pt-20 pb-28 text-center min-h-screen flex items-center justify-center">
+      <div class="max-w-4xl mx-auto px-4">
+        <h1 class="text-7xl sm:text-8xl lg:text-9xl font-extrabold tracking-tight mb-8 text-white animate-text-in"
+          style="--delay: 0.5s">
+          <span class="text-yellow-400 neon-glow-text"
+            style="text-shadow: 0 0 10px #ffd700, 0 0 20px #ffd700">TIMELESS</span>
+        </h1>
+
+        <div class="relative inline-block mt-8 animate-text-in" style="--delay: 1s">
+          <img src="https://pbs.twimg.com/profile_images/1971517540363825152/BIQP71h__400x400.jpg"
+            alt="TIMELESS Logo - Main Image"
+            class="w-48 h-48 sm:w-64 sm:h-64 rounded-full border-4 border-yellow-400 p-2 object-cover mx-auto shadow-2xl logo-pulse" />
+        </div>
+
+        <p class="mt-8 text-xl sm:text-2xl text-gray-400 font-light animate-text-in" style="--delay: 1.5s">
+          Embrace the timeless meaning.
+        </p>
+
+        <a href="https://pancakeswap.finance/?outputCurrency=0x0ACE816a5336D8Bdf8DEce69cf084A03e36c4444"
+          class="mt-12 inline-block bg-yellow-400 text-black px-8 py-3 rounded-full text-lg font-bold hover:bg-yellow-300 transition duration-300 neon-glow animate-text-in"
+          style="--delay: 2s">
+          Start Trading
+        </a>
+
+        <!-- NEW IMAGE BELOW START TRADING BUTTON with Yellow Border (now using max-w-4xl) -->
+        <div class="mt-8 max-w-4xl mx-auto animate-text-in" style="--delay: 2.5s">
+          <!-- <img
+              src="https://pbs.twimg.com/profile_images/1971517540363825152/BIQP71h__400x400.jpg"
+              alt="Crypto asset preview image"
+              class="w-full h-auto rounded-xl border-4 border-yellow-400 p-1 neon-glow shadow-xl object-cover"
+            /> -->
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gray-900/50 border-t border-b border-yellow-400/20">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+          <!-- Text Content -->
+          <div class="text-left">
+            <h2 class="text-5xl font-extrabold mb-6 text-yellow-400" style="text-shadow: 0 0 5px #ffd700">
+              The Concept
+            </h2>
+            <div class="space-y-6 text-lg text-gray-200 leading-relaxed">
+              <p>
+                <strong>Timeless -</strong> Not bound by clocks or calendars,
+                but defined by meaning that lasts. <br />
+                <br />
+                It’s the quiet power of permanence in a world.
+                <br />
+                <br />
+                Some things don’t expire - they endure.
+                <br />
+                <br />
+                <span class="text-3xl font-bold text-[#ffd700]">That’s Timeless.</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Futuristic Visual Element (timeless clock/ring replaced with new image) -->
+          <div class="flex justify-center items-center h-full">
+            <!-- New image replacing the SVG, ensuring it's round and rotating -->
+            <img src="/images/logo.jpeg" alt="Timeless Concept Image"
+              class="lg:w-96 lg:h-96 sm:w-80 sm:h-80 rounded-full border-4 border-yellow-400 object-cover shadow-2xl neon-glow" />
+            <!-- style="animation: rotate 15s linear infinite; opacity: 0.9" -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tweets Section -->
+    <section class="px-3 py-5">
+      <h2 class="text-5xl font-extrabold my-8 py-8 text-yellow-400 text-center" style="text-shadow: 0 0 5px #ffd700">
+        Timeless Tweets
+      </h2>
+      <div class="grid grid-col md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-4 gap-3">
+        <div class="img-box">
+          <blockquote class="twitter-tweet">
+            <p lang="en" dir="ltr">
+              Timeless and relentless — name it?
+              <a href="https://t.co/hIboDt0mus">pic.twitter.com/hIboDt0mus</a>
+            </p>
+            &mdash; Binance (@binance)
+            <a href="https://twitter.com/binance/status/1967287394589180305?ref_src=twsrc%5Etfw">September 14, 2025</a>
+          </blockquote>
+          <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+        </div>
+        <div class="img-box">
+          <blockquote class="twitter-tweet">
+            <p lang="en" dir="ltr">
+              Timeless flex, anywhere anytime.
+              <a href="https://t.co/9szz2StoLK">pic.twitter.com/9szz2StoLK</a>
+            </p>
+            &mdash; Binance (@binance)
+            <a href="https://twitter.com/binance/status/1964811094574137841?ref_src=twsrc%5Etfw">September 7, 2025</a>
+          </blockquote>
+          <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+        </div>
+        <div class="img-box">
+          <blockquote class="twitter-tweet">
+            <p lang="en" dir="ltr">
+              Timeless as ever, every chart tells a story
+              <a href="https://t.co/DqYn4dIfSK">pic.twitter.com/DqYn4dIfSK</a>
+            </p>
+            &mdash; Binance (@binance)
+            <a href="https://twitter.com/binance/status/1891608645151887522?ref_src=twsrc%5Etfw">February 17, 2025</a>
+          </blockquote>
+          <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+        </div>
+        <div class="img-box">
+          <blockquote class="twitter-tweet">
+            <p lang="en" dir="ltr">
+              <a href="https://twitter.com/hashtag/Bitcoin?src=hash&amp;ref_src=twsrc%5Etfw">#Bitcoin</a>
+              is Timeless.
+              <a href="https://t.co/Y8ZXXg7hhd">pic.twitter.com/Y8ZXXg7hhd</a>
+            </p>
+            &mdash; Michael Saylor (@saylor)
+            <a href="https://twitter.com/saylor/status/1754869210776257020?ref_src=twsrc%5Etfw">February 6, 2024</a>
+          </blockquote>
+          <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Chart Section (Dexscreener Embed) - Replaces the old Placeholder section -->
+    <section id="chart" class="py-12 bg-gray-900/70 border-t border-b border-yellow-400/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-5xl font-extrabold mb-8 text-yellow-400 text-center" style="text-shadow: 0 0 5px #ffd700">
+          Live Chart
+        </h2>
+        <!-- Dexscreener Embed Container -->
+        <div class="rounded-xl overflow-hidden border-4 border-yellow-400 neon-glow p-1 bg-black/50">
+          <style>
+            /* Custom styling for the embedded chart to ensure responsiveness */
+            #dexscreener-embed {
+              position: relative;
+              width: 100%;
+              padding-bottom: 125%;
+              /* Default for smaller screens */
+            }
+
+            @media (min-width: 1400px) {
+              #dexscreener-embed {
+                padding-bottom: 65%;
+                /* Taller on large screens */
+              }
+            }
+
+            #dexscreener-embed iframe {
+              position: absolute;
+              width: 100%;
+              height: 100%;
+              top: 0;
+              left: 0;
+              border: 0;
+            }
+          </style>
+          <div id="dexscreener-embed">
+            <iframe
+              src="https://dexscreener.com/bsc/0x48b0A1AEaB62fCeCb6D3e3ecd3cece69C2DC6Fd3?embed=1&loadChartSettings=0&chartLeftToolbar=0&chartTheme=dark&theme=dark&chartStyle=0&chartType=usd&interval=15"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-6 bg-black border-t border-yellow-400/20 text-center text-gray-500 text-sm">
+    <p>
+      &copy; 2025 TIMELESS. All rights reserved. |
+      <span class="text-yellow-400">$TIMELESS.</span>
+    </p>
+  </footer>
+</body>
+
+</html>
